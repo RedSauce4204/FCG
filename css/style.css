@@ -1,0 +1,188 @@
+/* ===========================================================
+   PITCH FIGHTERS — Footballers of Fury
+   Mobile-first responsive styling + touch control overlay
+   =========================================================== */
+
+:root {
+  --bg: #06080f;
+  --ink: #eaf2ff;
+  --accent: #2fe39b;
+  --accent2: #ffd23f;
+  --danger: #ff3b54;
+  --p1: #38b6ff;
+  --p2: #ff5d73;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 120% at 50% -10%, #14203a 0%, #06080f 70%);
+}
+
+#stage-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Keep the 16:9 canvas as large as possible within the viewport */
+@media (min-aspect-ratio: 16/9) {
+  #stage-wrap { width: auto; height: 100vh; }
+}
+@media (max-aspect-ratio: 16/9) {
+  #stage-wrap { width: 100vw; height: auto; }
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  image-rendering: auto;
+  box-shadow: 0 0 60px rgba(0,0,0,0.8);
+  touch-action: none;
+}
+
+/* ---------------- Touch controls ---------------- */
+#touch-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+#touch-controls.hidden { display: none; }
+
+.pad {
+  position: absolute;
+  bottom: 3.5vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6vh;
+  pointer-events: none;
+}
+.pad-left  { left: 2.5vw; }
+.pad-right { right: 2.5vw; flex-direction: row; flex-wrap: wrap; width: 34vw; justify-content: flex-end; align-items: flex-end; gap: 1.2vw; }
+.pad-row { display: flex; gap: 8vw; }
+
+.tbtn {
+  pointer-events: auto;
+  width: 11vh;
+  height: 11vh;
+  min-width: 52px;
+  min-height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  background: rgba(20,28,48,0.55);
+  color: var(--ink);
+  font-size: clamp(16px, 3.4vh, 30px);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: transform 0.05s, background 0.08s;
+  touch-action: none;
+}
+.tbtn:active, .tbtn.held {
+  transform: scale(0.9);
+  background: rgba(60,90,150,0.85);
+}
+.act-punch { background: rgba(56,182,255,0.35); border-color: var(--p1); }
+.act-kick  { background: rgba(255,210,63,0.30); border-color: var(--accent2); }
+.act-skill { background: rgba(47,227,155,0.30); border-color: var(--accent); }
+.act-block { background: rgba(160,170,190,0.30); }
+.act-super {
+  border-radius: 14px;
+  width: 17vw;
+  min-width: 90px;
+  height: 7.5vh;
+  font-size: clamp(12px, 2vh, 18px);
+  letter-spacing: 1px;
+  background: linear-gradient(180deg, #ff3b54, #b00020);
+  border-color: #ff8aa0;
+  opacity: 0.45;
+}
+.act-super.ready {
+  opacity: 1;
+  animation: superpulse 0.7s infinite alternate;
+}
+@keyframes superpulse {
+  from { box-shadow: 0 0 0 rgba(255,59,84,0.0); }
+  to   { box-shadow: 0 0 22px rgba(255,59,84,0.9); }
+}
+
+.corner-btn {
+  pointer-events: auto;
+  position: absolute;
+  top: 1.2vh;
+  right: 1.2vw;
+  width: 6vh;
+  height: 6vh;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,0.3);
+  background: rgba(20,28,48,0.6);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 16px;
+}
+
+/* ---------------- Rotate notice ---------------- */
+#rotate-notice {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.rotate-inner { padding: 24px; }
+.phone-icon {
+  font-size: 64px;
+  display: inline-block;
+  animation: tilt 1.4s infinite ease-in-out;
+}
+@keyframes tilt {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg); }
+}
+#rotate-notice h2 { color: var(--accent); margin: 16px 0 6px; }
+#rotate-notice p { color: #9fb0cc; margin: 0; }
+
+/* Only force-rotate on small touch screens in portrait */
+@media (orientation: portrait) and (max-width: 920px) {
+  #rotate-notice { display: flex; }
+  #game-shell { display: none; }
+}

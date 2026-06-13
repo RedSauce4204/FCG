@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="description" content="Pitch Fighters: Footballers of Fury — a mobile-first football fighting game." />
+  <title>PITCH FIGHTERS — Footballers of Fury</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Rotate prompt for portrait phones -->
+  <div id="rotate-notice">
+    <div class="rotate-inner">
+      <div class="phone-icon">📱</div>
+      <h2>Rotate your device</h2>
+      <p>Pitch Fighters plays best in landscape.</p>
+    </div>
+  </div>
+
+  <div id="game-shell">
+    <div id="stage-wrap">
+      <canvas id="game" width="960" height="540"></canvas>
+
+      <!-- Touch controls overlay (shown on mobile / during fights) -->
+      <div id="touch-controls" class="hidden">
+        <div class="pad pad-left">
+          <button class="tbtn" data-act="up" aria-label="Jump">▲</button>
+          <div class="pad-row">
+            <button class="tbtn" data-act="left" aria-label="Move left">◀</button>
+            <button class="tbtn" data-act="right" aria-label="Move right">▶</button>
+          </div>
+          <button class="tbtn" data-act="down" aria-label="Crouch">▼</button>
+        </div>
+        <div class="pad pad-right">
+          <button class="tbtn act-block" data-act="block" aria-label="Block">🛡</button>
+          <button class="tbtn act-punch" data-act="punch" aria-label="Punch">P</button>
+          <button class="tbtn act-kick" data-act="kick" aria-label="Kick">K</button>
+          <button class="tbtn act-skill" data-act="skill" aria-label="Skill">★</button>
+          <button class="tbtn act-super" data-act="super" aria-label="Super">SUPER</button>
+        </div>
+        <button id="pause-btn" class="corner-btn" data-act="pause" aria-label="Pause">II</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: classic order-dependent includes, shared via window.FCG -->
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/ball.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

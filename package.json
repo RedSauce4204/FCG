@@ -1,0 +1,11 @@
+{
+  "name": "pitch-fighters",
+  "version": "1.0.0",
+  "description": "Mobile-first Tekken-style football fighting game where the only weapon is the ball.",
+  "scripts": {
+    "test": "node test/smoke.js",
+    "start": "python3 -m http.server 8099"
+  },
+  "license": "MIT",
+  "private": true
+}
